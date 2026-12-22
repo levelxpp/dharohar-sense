@@ -1,0 +1,77 @@
+# Whole system in one command:   docker compose up --build
+# Dashboard http://localhost:8080 · Prometheus http://localhost:9090
+x-app: &app
+  build: .
+  restart: unless-stopped
+  environment:
+    DHAROHAR_DB: postgres://dharohar:dharohar@db:5432/dharohar?sslmode=disable
+    KESTREL_ADDR: kestrel-0:9092
+    MQTT_ADDR: mqtt:1883
+    SMSMOCK_URL: http://smsmock:9300
+    METRICS_ADDR: ":9100"
+  depends_on:
+    db: { condition: service_healthy }
+    kestrel-0: { condition: service_started }
+
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    environment: { POSTGRES_USER: dharohar, POSTGRES_PASSWORD: dharohar, POSTGRES_DB: dharohar }
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "dharohar"], interval: 2s, retries: 30 }
+    volumes: [dbdata:/var/lib/postgresql/data]
+
+  kestrel-0:
+    build: { context: deploy, dockerfile: kestrel.Dockerfile }
+    command: ["--port", "9092", "--data", "/data", "--min-insync", "2", "--workers", "32"]
+    volumes: [k0:/data]
+  kestrel-1:
+    build: { context: deploy, dockerfile: kestrel.Dockerfile }
+    command: ["--port", "9092", "--data", "/data", "--broker-id", "1", "--leader", "kestrel-0:9092"]
+    volumes: [k1:/data]
+  kestrel-2:
+    build: { context: deploy, dockerfile: kestrel.Dockerfile }
+    command: ["--port", "9092", "--data", "/data", "--broker-id", "2", "--leader", "kestrel-0:9092"]
+    volumes: [k2:/data]
+
+  mqtt:
+    <<: *app
+    command: ["mqttd"]
+    depends_on: []
+    ports: ["1883:1883"]
+
+  smsmock:
+    <<: *app
+    command: ["smsmock", "--lost-rate", "0.02", "--fail-rate", "0.03"]
+    depends_on: []
+
+  seed:
+    <<: *app
+    restart: "no"
+    command: ["seed", "--houses", "2000"]
+
+  gateway:  { <<: *app, command: ["gateway"] }
+  ingest:   { <<: *app, command: ["ingest"] }
+  alerts:   { <<: *app, command: ["alerts"] }
+  notifier: { <<: *app, command: ["notifier"] }
+  api:
+    <<: *app
+    command: ["api"]
+    environment:
+      DHAROHAR_DB: postgres://dharohar:dharohar@db:5432/dharohar?sslmode=disable
+      KESTREL_ADDR: kestrel-0:9092
+      FIELD_TOKEN: change-me
+      PUBLIC_URL: http://localhost:8080
+    ports: ["8080:8080"]
+
+  sim:
+    <<: *app
+    command: ["sim", "--houses", "2000", "--interval", "10s", "--flood", "V04,V11,V14,V16",
+              "--flood-start", "4m", "--backfill", "70m", "--buffer", "5000", "--report", "/tmp/sim-report.json"]
+    depends_on: [gateway, seed]
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes: [./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    ports: ["9090:9090"]
+
+volumes: { dbdata: {}, k0: {}, k1: {}, k2: {} }

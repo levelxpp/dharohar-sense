@@ -1,0 +1,20 @@
+{
+ "naive_power_w": {
+  "CTRL": 312.62644226820316,
+  "DFH-1": 223.09684155960272
+ },
+ "matched": {
+  "power_saving_pct": 28.633995099166974,
+  "indoor_cooler_c": 3.5149050296539928,
+  "cells": 40
+ },
+ "power_saving_pct_ci95": [
+  26.57490110125925,
+  30.08865106869107
+ ],
+ "bootstrap_samples": 300,
+ "homes": {
+  "DFH-1": 1800,
+  "CTRL": 200
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "mae_cm": {
+  "persistence": {
+   "+10min": 10.951486587524414,
+   "+20min": 19.698801040649414,
+   "+30min": 27.156509399414062,
+   "+30min_rising_only": 46.64686584472656
+  },
+  "linear_trend": {
+   "+10min": 5.6646037101745605,
+   "+20min": 12.913433074951172,
+   "+30min": 22.235591888427734,
+   "+30min_rising_only": 39.70338439941406
+  },
+  "gbm": {
+   "+10min": 2.5762373944632455,
+   "+20min": 4.993806332977633,
+   "+30min": 7.631805722033925,
+   "+30min_rising_only": 12.863146727965907
+  },
+  "gru": {
+   "+10min": 2.6326568126678467,
+   "+20min": 4.615939617156982,
+   "+30min": 6.796143531799316,
+   "+30min_rising_only": 9.342145919799805
+  }
+ },
+ "early_warning": {
+  "linear_trend": {
+   "events": 1110,
+   "median_lead_min": 13.0,
+   "mean_lead_min": 14.046846846846847,
+   "warned_10min_early_pct": 68.28828828828829,
+   "missed": 0,
+   "false_alarm_pct": 19.192751235584844,
+   "non_events": 1214
+  },
+  "gbm": {
+   "events": 1110,
+   "median_lead_min": 15.0,
+   "mean_lead_min": 15.14954954954955,
+   "warned_10min_early_pct": 72.43243243243244,
+   "missed": 0,
+   "false_alarm_pct": 10.049423393739703,
+   "non_events": 1214
+  },
+  "gru": {
+   "events": 1110,
+   "median_lead_min": 15.0,
+   "mean_lead_min": 15.336936936936937,
+   "warned_10min_early_pct": 72.25225225225225,
+   "missed": 0,
+   "false_alarm_pct": 8.896210873146623,
+   "non_events": 1214
+  },
+  "threshold": {
+   "events": 1110,
+   "median_lead_min": 0.0,
+   "mean_lead_min": 0.2045045045045045,
+   "warned_10min_early_pct": 0.0,
+   "missed": 0,
+   "false_alarm_pct": 0.0,
+   "non_events": 1214
+  },
+  "rule_v1": {
+   "events": 1110,
+   "median_lead_min": 11.0,
+   "mean_lead_min": 12.348648648648648,
+   "warned_10min_early_pct": 61.8018018018018,
+   "missed": 0,
+   "false_alarm_pct": 10.049423393739703,
+   "non_events": 1214
+  }
+ },
+ "test_windows": 230984,
+ "train_windows": 267191,
+ "pytorch_single_inference_ms": 0.9113241599993671,
+ "split": {
+  "train": 12029,
+  "val": 2595,
+  "test": 2436
+ }
+}

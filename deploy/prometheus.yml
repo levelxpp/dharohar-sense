@@ -1,0 +1,6 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: dharohar
+    static_configs:
+      - targets: ["mqtt:9100", "gateway:9100", "ingest:9100", "alerts:9100", "notifier:9100", "sim:9100"]

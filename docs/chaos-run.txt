@@ -1,0 +1,39 @@
+
+[15:19:28] 1/6 ingest worker killed every 20 s, 6 times
+./scripts/chaos.sh: line 13: 13355 Killed                  nohup "$@" >> "run/$name.log" 2>&1
+./scripts/chaos.sh: line 13: 13368 Killed                  nohup "$@" >> "run/$name.log" 2>&1
+./scripts/chaos.sh: line 13: 13381 Killed                  nohup "$@" >> "run/$name.log" 2>&1
+./scripts/chaos.sh: line 13: 13396 Killed                  nohup "$@" >> "run/$name.log" 2>&1
+./scripts/chaos.sh: line 13: 13412 Killed                  nohup "$@" >> "run/$name.log" 2>&1
+
+[15:21:40] 2/6 alert engine killed 3 times (restores its snapshot, replays the rest)
+./scripts/chaos.sh: line 13: 13502 Killed                  nohup "$@" >> "run/$name.log" 2>&1
+./scripts/chaos.sh: line 13: 13527 Killed                  nohup "$@" >> "run/$name.log" 2>&1
+
+[15:23:01] 3/6 notifier killed while sending, 3 times
+./scripts/chaos.sh: line 13: 13680 Killed                  nohup "$@" >> "run/$name.log" 2>&1
+./scripts/chaos.sh: line 13: 13707 Killed                  nohup "$@" >> "run/$name.log" 2>&1
+
+[15:23:49] 4/6 gateway killed 3 times (MQTT persistent session redelivers unacked readings)
+./scripts/chaos.sh: line 13: 13787 Killed                  nohup "$@" >> "run/$name.log" 2>&1
+./scripts/chaos.sh: line 13: 13798 Killed                  nohup "$@" >> "run/$name.log" 2>&1
+
+[15:24:55] 5/6 both Kestrel followers down for 30 s (acks=all cannot be met: backpressure)
+
+[15:25:35] 6/6 Kestrel leader killed for 20 s and restarted (Kestrel failover is manual)
+
+[15:26:25] letting the pipeline recover for 90 s
+
+[15:27:55] stopping the simulator (writes its report)
+2026/12/22 15:27:58 waiting 45s for the pipeline to drain
+=== Dharohar Sense end-to-end check ===
+readings expected      977744
+readings stored        977744 (from this run: 977744)
+MISSING                0 []
+DUPLICATE rows         0
+dropped on device      0 (device buffer full; counted, not lost by the pipeline)
+still on device        3663
+house alerts           776, BROKEN chains 0
+SMS sent rows          788, stuck 'sending' 0
+SMS delivered (provider) 788, DUPLICATE deliveries 0
+RESULT: PASS

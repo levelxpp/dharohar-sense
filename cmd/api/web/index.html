@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dharohar Sense · Flood & Home Telemetry</title>
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">◆</span> Dharohar Sense <span class="muted">flood alerts · home telemetry · resilience passport</span></div>
+  <nav>
+    <button data-tab="officer" class="active">Officer</button>
+    <button data-tab="csr">CSR impact</button>
+    <button data-tab="pipeline">Pipeline</button>
+  </nav>
+  <div id="live" class="live off">● live</div>
+</header>
+
+<section id="officer" class="tab active">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid">
+    <div class="card map-card"><div id="map"></div>
+      <div class="legend"><span class="dot NORMAL"></span>Normal <span class="dot WATCH"></span>Watch <span class="dot WARNING"></span>Warning <span class="dot DANGER"></span>Danger</div>
+    </div>
+    <div class="card feed-card">
+      <h3>Live alerts</h3>
+      <div class="filters">
+        <label><input type="checkbox" value="forecast" checked> forecasts</label>
+        <label><input type="checkbox" value="house" checked> houses</label>
+        <label><input type="checkbox" value="village" checked> villages</label>
+        <label><input type="checkbox" value="sensor" checked> sensors</label>
+      </div>
+      <ul id="feed"></ul>
+    </div>
+  </div>
+  <div class="card" id="village-panel" hidden>
+    <h3 id="village-title"></h3>
+    <table class="houses"><thead><tr><th>House</th><th>Design</th><th>State</th><th>Water (cm)</th><th>Last reading</th></tr></thead><tbody id="village-houses"></tbody></table>
+  </div>
+  <div class="card" id="house-panel" hidden>
+    <div class="house-head">
+      <div><h3 id="house-title"></h3><p class="muted" id="house-sub"></p></div>
+      <div id="qr" title="Scan for the public Resilience Passport"></div>
+    </div>
+    <div class="charts">
+      <div><h4>Water level (cm)</h4><svg id="chart-water" class="chart"></svg></div>
+      <div><h4>Indoor vs outdoor (°C)</h4><svg id="chart-temp" class="chart"></svg></div>
+    </div>
+    <div class="two">
+      <div><h4>Alerts</h4><ul id="house-alerts" class="plain"></ul></div>
+      <div><h4>Resilience Passport <span id="verify"></span></h4><ol id="passport" class="plain"></ol></div>
+    </div>
+  </div>
+</section>
+
+<section id="csr" class="tab">
+  <div class="card">
+    <h3>Do Dharohar homes save energy? <span class="muted">measured, not claimed</span></h3>
+    <p class="muted">Every village has a few conventional brick-and-concrete homes (CTRL) with the same sensors. The comparison below uses the same hours, the same weather and the same villages.</p>
+    <div class="kpis" id="energy-kpis"></div>
+    <table class="houses"><thead><tr><th>Design</th><th>Homes</th><th>Avg power (W)</th><th>Avg indoor (°C)</th><th>Avg outdoor (°C)</th><th>Readings</th></tr></thead><tbody id="energy-rows"></tbody></table>
+    <p class="muted small">Window: <select id="energy-hours"><option value="1">last hour</option><option value="6">6 hours</option><option value="24">24 hours</option><option value="168">7 days</option></select></p>
+  </div>
+</section>
+
+<section id="pipeline" class="tab">
+  <div class="kpis" id="pipe-kpis"></div>
+  <div class="card"><h3>Kestrel topics</h3><table class="houses"><thead><tr><th>Topic</th><th>Messages</th><th>Consumer group lag</th></tr></thead><tbody id="pipe-topics"></tbody></table></div>
+  <div class="card"><h3>SMS</h3><table class="houses"><tbody id="pipe-sms"></tbody></table></div>
+</section>
+
+<script src="/vendor/leaflet.js"></script>
+<script src="/vendor/qrcode.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
